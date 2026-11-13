@@ -428,3 +428,7 @@ a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
   .nav, .sim, .ticker, .hello { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* Card links and the GitHub write-ups link under the work grid */
+.card .link { display: inline-block; margin-top: 0.75rem; }
+.more-link { margin-top: clamp(1.5rem, 4vh, 2.5rem); }
