@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaswanth Gaddam · Cloud and AI Solutions Engineer</title>
-<meta name="description" content="Jaswanth Gaddam, applied AI engineer in Chicago. RAG platform that cut document lookup time by about 70%, MCP servers, and Azure automation for IT operations.">
+<meta name="description" content="Jaswanth Gaddam, Cloud and AI Solutions Engineer in Chicago. RAG platform that cut document lookup time by about 70%, MCP servers, and Azure automation for IT operations.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
@@ -59,7 +59,7 @@
       <div class="hero-text">
         <p class="eyebrow">Cloud and AI Solutions Engineer · Chicago</p>
         <h1>I build AI search, MCP servers, and ticket automation for IT support teams.</h1>
-        <p class="hero-sub">I'm Jaswanth Gaddam, an applied AI engineer with a data engineering background. At BetterWorld Technology, an IT services company with 188 client organizations, I build on Azure; before that I built data pipelines at Nexturn. The numbers below come from systems in production.</p>
+        <p class="hero-sub">I'm Jaswanth Gaddam, an applied AI engineer with a data engineering background. At BetterWorld Technology, an IT managed services company, I build on Azure; before that I built data pipelines at Nexturn. The numbers below come from systems in production.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://www.linkedin.com/in/gaddamjaswanth/" rel="noopener"><img src="icons/linkedin.svg" alt="" width="18" height="18">Connect on LinkedIn</a>
           <a class="btn" href="Jaswanth-Gaddam-Resume.pdf">Download resume</a>
@@ -85,7 +85,7 @@
     <div class="wrap">
       <header class="section-head">
         <h2 id="work-h">Selected work</h2>
-        <p>Everything here runs in production. Client data stays private, so the public repositories rebuild the same patterns on mock data.</p>
+        <p>Everything here except the agentic platform runs in production. Client data stays private, so the public repositories rebuild the same patterns on mock data.</p>
       </header>
 
       <article class="project project--stack">
@@ -93,7 +93,7 @@
           <p class="project-tag">BetterWorld Technology</p>
           <h3>BWT Brain: unified knowledge platform (RAG)</h3>
           <p class="project-result">Cut technician document lookup time by <strong>about 70%</strong>. AI agents now answer correctly on the first try <strong>90%+</strong> of the time, up from about 40%.</p>
-          <p>Documentation for 188 client organizations sat in separate tools, and technicians searched each one by hand. I put all of it into one AI-searchable index: a Python worker on Azure Container Apps syncs the documents into Azure AI Search, where every query combines keyword matching (BM25), vector embeddings, and semantic re-ranking. KEDA autoscaling absorbs bursts of sync work and keeps idle compute cost near zero.</p>
+          <p>Documentation for every client organization sat in separate tools, and technicians searched each one by hand. I put all of it into one AI-searchable index: a Python worker on Azure Container Apps syncs the documents into Azure AI Search, where every query combines keyword matching (BM25), vector embeddings, and semantic re-ranking. KEDA autoscaling absorbs bursts of sync work and keeps idle compute cost near zero.</p>
           <ul class="logos">
             <li><img src="icons/ai-search.svg" alt="">Azure AI Search</li>
             <li><img src="icons/container-apps.svg" alt="">Container Apps</li>
@@ -110,7 +110,7 @@
           <h3>Ticket dispatcher</h3>
           <p class="project-result">Assigned <strong>100,000+ tickets</strong> in six months.</p>
           <p>Dispatchers used to sort every new ticket by hand, and the load ended up uneven: some technicians had far more open work than others.</p>
-          <p>I built an Azure Function that reads new tickets from the ConnectWise API, picks the right board, and assigns each ticket either in turn (round-robin) or to the technician with the lightest current load (weighted load).</p>
+          <p>I built an Azure Function that reads new tickets from the ConnectWise API, picks the right board, and assigns each ticket through three layers: the client's dedicated technicians first, then a service desk pool weighted toward lighter load, then a last-resort fallback. Load is weighted by priority, and a ticket can wait a cycle rather than pile onto someone who has already taken their share. The demo below compares two simpler rules.</p>
           <ul class="logos">
             <li><img src="icons/azure-functions.svg" alt="">Azure Functions</li>
             <li><img src="icons/python.svg" alt="">Python</li>
@@ -152,7 +152,7 @@
           </ul>
           <p class="links-row">
             <a class="link" href="https://github.com/Jaswanthnani02/client-intelligence-platform" rel="noopener">Read the case study →</a>
-            <a class="link" href="https://github.com/Jaswanthnani02/mcp-rbac-demo" rel="noopener">See the MCP + RBAC demo →</a>
+            <a class="link" href="https://github.com/Jaswanthnani02/mcp-rbac-demo" rel="noopener">See the runnable RBAC slice (role checks only) →</a>
           </p>
         </div>
         <figure class="panel diagram">
@@ -250,7 +250,7 @@
     <div class="wrap">
       <header class="section-head">
         <h2 id="lab-h">Try it: how the systems work</h2>
-        <p>The demos below run in your browser on mock data and follow the same patterns as the production systems at BetterWorld Technology.</p>
+        <p>The demos below run in your browser on mock data. They simulate the access model and data flows of the production systems at BetterWorld Technology.</p>
       </header>
 
       <div class="lab panel">
@@ -342,7 +342,7 @@ app = func.FunctionApp()
 credential = DefaultAzureCredential()
 vault = SecretClient(os.environ[<span class="s">"KEY_VAULT_URL"</span>], credential)
 
-@app.timer_trigger(schedule=<span class="s">"0 */2 * * * *"</span>, arg_name=<span class="s">"timer"</span>)
+@app.timer_trigger(schedule=<span class="s">"0 */5 * * * *"</span>, arg_name=<span class="s">"timer"</span>)
 <span class="k">def</span> <span class="f">dispatch</span>(timer: func.TimerRequest) -&gt; <span class="k">None</span>:
     api_key = vault.get_secret(<span class="s">"connectwise-api-key"</span>).value
     tickets = fetch_new_tickets(api_key)
@@ -400,7 +400,7 @@ vault = SecretClient(os.environ[<span class="s">"KEY_VAULT_URL"</span>], credent
             <span class="tl-date">Oct 2025 – Present</span>
           </div>
           <p class="tl-org">BetterWorld Technology · Chicago, IL</p>
-          <p>I build AI and automation systems for an IT managed services company with 188 client organizations: a RAG knowledge platform, MCP servers, ticket dispatch, an operations data platform, and onboarding flows on Azure. I also wrote the AI strategy brief for leadership and evaluated AI vendors. Now I am building an agentic IT operations platform with n8n, Claude, and MCP for first-level ticket triage.</p>
+          <p>I build AI and automation systems for an IT managed services company: a RAG knowledge platform, MCP servers, ticket dispatch, an operations data platform, and onboarding flows on Azure. I also wrote the AI strategy brief for leadership and evaluated AI vendors. Now I am building an agentic IT operations platform with n8n, Claude, and MCP for first-level ticket triage.</p>
         </li>
         <li>
           <div class="tl-head">

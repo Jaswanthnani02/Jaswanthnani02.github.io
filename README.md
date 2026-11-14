@@ -6,7 +6,7 @@ Portfolio site for **Jaswanth Gaddam**, Cloud and AI Solutions Engineer (Chicago
 
 ## What's on it
 
-- **Hero** with the key results, then **selected work**: BWT Brain (RAG knowledge platform), the ticket dispatcher (with a live model of its two assignment rules), the client intelligence platform (with an architecture diagram), the operations dashboard, n8n onboarding, doc-link-check, and earlier data pipelines
+- **Hero** with the key results, then **selected work**: BWT Brain (RAG knowledge platform), the ticket dispatcher (with a live model comparing two assignment rules), the operations data platform (with an architecture diagram), the operations dashboard, n8n onboarding, the agentic IT operations platform, lookalike domain monitoring, the RMM and customer-feedback MCP servers, the integration map, Teams presence sync, and earlier data pipelines. Each newer card links to its architecture write-up on the [GitHub profile](https://github.com/Jaswanthnani02)
 - **How I build:** three design decisions and three production lessons from the [case study](https://github.com/Jaswanthnani02/client-intelligence-platform)
 - **Experience, education, certification, skills** (with logos), a conference photo ticker, and contact
 
