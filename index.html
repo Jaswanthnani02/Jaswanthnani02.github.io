@@ -30,7 +30,11 @@
   "email": "mailto:jaswanthnani02@gmail.com",
   "address": { "@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL" },
   "alumniOf": "Florida Atlantic University",
-  "sameAs": ["https://www.linkedin.com/in/gaddamjaswanth/", "https://github.com/Jaswanthnani02"]
+  "sameAs": ["https://www.linkedin.com/in/gaddamjaswanth/", "https://github.com/Jaswanthnani02"],
+  "hasCredential": [
+    { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: AI Agent Builder Associate", "credentialCategory": "certification", "url": "https://learn.microsoft.com/en-us/users/jaswanthgaddam/credentials/2b2b0ad62b060539", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
+    { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure AI Cloud Developer Associate", "credentialCategory": "certification", "url": "https://learn.microsoft.com/en-us/users/jaswanthgaddam/credentials/af3c690144b4ee0d", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } }
+  ]
 }
 </script>
 </head>
@@ -412,7 +416,7 @@ vault = SecretClient(os.environ[<span class="s">"KEY_VAULT_URL"</span>], credent
         </li>
       </ol>
 
-      <div class="grid-2 creds">
+      <div class="creds">
         <article class="card cred">
           <img src="fau-logo.png" alt="" width="63" height="36">
           <div>
@@ -421,6 +425,14 @@ vault = SecretClient(os.environ[<span class="s">"KEY_VAULT_URL"</span>], credent
             <p>Florida Atlantic University · Jan 2024 – Dec 2025</p>
           </div>
         </article>
+        <a class="card cred cred-link" href="https://learn.microsoft.com/en-us/users/jaswanthgaddam/credentials/2b2b0ad62b060539" rel="noopener">
+          <img src="icons/microsoft.svg" alt="" width="36" height="36">
+          <div>
+            <p class="project-tag">Certification</p>
+            <h3>Microsoft Certified: AI Agent Builder Associate</h3>
+            <p>Microsoft · Dec 2026 · Exam AB-620 · <span class="cred-verify">Verify →</span></p>
+          </div>
+        </a>
         <a class="card cred cred-link" href="https://learn.microsoft.com/en-us/users/jaswanthgaddam/credentials/af3c690144b4ee0d" rel="noopener">
           <img src="icons/microsoft.svg" alt="" width="36" height="36">
           <div>
